@@ -1,0 +1,19 @@
+# testing t command
+g
+# not 14 characters
+t 00:00:00:00:00:00|00:00:00:00:00
+t 00:00:00:00:00|00:00:00:00:00:00
+g
+# tests ordering, inclusivity, and multiple matching entries
+t 00:00:00:00:61|00:00:00:01:00
+g
+# same results, but extend the range slightly
+t 00:00:00:00:60|00:00:00:01:01
+g
+# no matching entries
+t 00:00:00:03:00|00:10:00:00:00
+g
+# range start = range end (same as m command)
+t 00:00:00:02:00|00:00:00:02:00
+g
+q

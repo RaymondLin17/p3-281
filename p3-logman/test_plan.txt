@@ -1,0 +1,81 @@
+log file
+- individual log entries
+    - timestamp
+        - need not be a real timestamp (e.g. 00:00:00:00:99)
+    - category
+        - can be multiple words (e.g. foo bar)
+        - can have repeated words (e.g. foo foo)
+        - can contain non-alphanumeric characters
+        - case-insensitive (e.g. foo = FOo)
+    - log messages
+        - similar to category
+- interaction between log entries
+    - timestamp ordering (00:00:00:01:00 > 00:00:00:00:61)
+    - multiple messages with the same category 
+    - entries with overlapping keywords in the message (e.g. A B vs. B C)
+    - duplicate lines (distinguished by entryID)
+    - log file need not be in timestamp order
+
+command file
+- individual commands
+    - unknown command 
+    - t timestamp1|timestamp2
+        - error if not 14 characters
+        - need not be a real timestamp
+        - [timestamp1, timestamp2] (inclusive)
+        - no entries in range
+        - multiple entries in range
+    - m timestamp  
+        - error if not 14 characters
+        - need not be a real timestamp
+        - no matching entries
+        - multiple matching entries
+    - c string
+        - can be multiple words (e.g. foo bar)
+        - can have repeated words (e.g. foo foo)
+        - can contain non-alphanumeric characters
+        - case-insensitive (e.g. foo = FOo)
+        - match should be exact (no subset or prefix)
+        - no matching entries
+        - multiple matching entries
+    - k string
+        - can be multiple words (e.g. foo bar)
+        - can have repeated words (e.g. foo foo) BUT shouldn't duplicate entries
+        - keywords do NOT include non-alphanumeric characters (e.g. apple123$ -> apple123)
+        - case-insensitive (e.g. foo = FOo)
+        - match should be exact (no subset or prefix)
+        - matching entries must contain EVERY keyword, not ANY
+        - no matching entries
+        - multiple matching entries
+        - can be conducted on category OR on messages (if both, shouldn't duplicate entries)
+    - a integer
+        - invalid entryID (negative, too big)
+        - append the same entry twice
+    - r
+        - no search yet
+        - must be the most recent search results 
+        - entries must be ordered by timestamp, with ties broken by category, and then entryID
+    - d integer 
+        - invalid excerptID (negative, too big)
+        - deleting the same excerptID twice
+    - b integer
+        - invalid excerptID (negative, too big)
+        - move from beginning to beginning (no-op)
+    - e integer
+        - invalid excerptID (negative, too big)
+        - move from end to end (no-op)
+    - s
+        - no entries, one entry, two entries, more than two entries (first...last)
+        - call sort multiple times in a row (only first sort may have an effect)
+    - l
+        - no entries, one entry, two entries, more than two entries (first...last)
+        - call clear multiple times in a row (only first clear may have an effect)
+    - g
+        - no search yet
+        - must be the most recent search results
+        - entries must be ordered by timestamp, with ties broken by category, and then entryID (**TODO**)
+    - p
+        - empty excerpt list
+        - excerpt list with multiple items
+
+

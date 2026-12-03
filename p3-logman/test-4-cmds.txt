@@ -1,0 +1,20 @@
+# testing k command
+k foo 
+g
+k foo bar
+g
+k foo foo
+g
+k foo123
+g
+k 'foo'
+g
+k foO
+g
+k one two three
+g
+k three bar
+g
+k 'six'
+g
+q

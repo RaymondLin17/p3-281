@@ -1,0 +1,14 @@
+# testing m command
+# not 14 characters
+m 00:00:00:00:00:00
+g
+# does not need to be a real timestamp
+m 00:00:00:00:61
+g
+# tests inclusivity, and multiple matching entries
+m 00:00:00:01:00
+g
+# no matching entries
+m 00:00:00:03:00
+g
+q

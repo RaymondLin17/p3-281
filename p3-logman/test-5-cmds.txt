@@ -1,0 +1,20 @@
+# testing a, s commands
+s
+a -1
+a 3
+p
+a 2
+s
+a 1
+p
+s
+s
+a 0
+p
+s
+p
+a 0
+p
+s
+p
+q

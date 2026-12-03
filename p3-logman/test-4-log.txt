@@ -1,0 +1,8 @@
+00:00:00:00:01|foo|one
+00:00:00:00:02|foo bar|two three
+00:00:00:00:03|foo foo|four four
+00:00:00:00:04|foo123|five456
+00:00:00:00:05|'foo'|'six'
+00:00:00:00:06|foO|seVEn
+00:00:00:00:01|foo|one
+00:00:00:00:07|bar|three eight bar

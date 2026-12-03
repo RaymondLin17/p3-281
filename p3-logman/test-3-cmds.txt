@@ -1,0 +1,20 @@
+# testing c command
+# category consists of multiple/repeated words
+c foo bar
+g
+c foo foo
+g
+# can contain non-alphabetical characters
+c foo123
+g
+c 'foo'
+g
+# case-insensitive
+c foO
+g
+# multiple/no matching entries
+c foo
+g
+c fish
+g
+q

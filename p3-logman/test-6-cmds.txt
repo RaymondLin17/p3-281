@@ -1,0 +1,19 @@
+# testing l command
+l
+a 1
+p
+l
+p
+a 1
+a 1
+p
+l
+l
+p
+a 2
+a 1
+a 0
+p
+l
+p
+q
